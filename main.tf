@@ -14,5 +14,13 @@ resource "aws_networkfirewall_vpc_endpoint_association" "networkfirewall_vpc_end
       subnet_id       = subnet_mapping.value.subnet_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

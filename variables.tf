@@ -11,6 +11,9 @@ Optional:
     - subnet_mapping (block):
         - ip_address_type (optional)
         - subnet_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -23,6 +26,10 @@ EOT
       ip_address_type = optional(string)
       subnet_id       = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
